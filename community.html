@@ -18,16 +18,13 @@
   .top-cta{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px;white-space:nowrap}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-  /* HERO - IBANG LAYOUT KAY SOF, MAS EDITORIAL */
   .hero{padding:148px 0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end}
   .eyebrow{display:inline-block;background:#1e3a8a;border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;color:#bfdbfe;text-transform:uppercase}
   .hero h1{font-size:64px;line-height:.92;letter-spacing:-2px;margin:20px 0 0}
   .hero h1 em{color:#f9a8d4;font-style:italic}
   .hero-side{border-left:1px solid rgba(255,255,255,.14);padding-left:20px}
   .hero-side p{color:#cbd5e1;font-size:13px;line-height:1.7}
-  .hero-side b{color:#fff}
 
-  /* CIRCLE INTRO - HINDI CARD, ISANG MALAKING STATEMENT */
   .circle-intro{
     background:#1e1b4b;border:1px solid rgba(255,255,255,.12);
     border-radius:20px;padding:28px;
@@ -41,42 +38,40 @@
   .circle-stats b{display:block;font-size:20px;font-family:Georgia,serif}
   .circle-stats span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#93c5fd}
 
-  /* MY CIRCLE - NUMBERED LIST, HINDI CARD GRID */
   .section{padding:32px 0}
   .section-head{margin-bottom:16px}
   .section-head span{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#f9a8d4;text-transform:uppercase}
   .section-head h2{font-size:28px;letter-spacing:-.5px;margin-top:8px}
   .section-head p{color:#cbd5e1;font-size:13px;margin-top:6px}
 
+  /* CIRCLE LIST - WALANG DESCRIPTION, NAME LANG */
   .circle-list{border-top:1px solid rgba(255,255,255,.12)}
   .circle-row{
     display:grid;grid-template-columns:56px 1fr auto;
     gap:18px;align-items:center;
-    padding:20px 4px;border-bottom:1px solid rgba(255,255,255,.12);
+    padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.12);
   }
   .circle-row:hover{background:rgba(255,255,255,.03)}
-  .circle-row .num{
-    font-family:Georgia,serif;font-size:28px;color:#f9a8d4;line-height:1;
-  }
+  .circle-row .num{font-family:Georgia,serif;font-size:28px;color:#f9a8d4;line-height:1}
   .circle-row h3{font-size:22px;line-height:1.2}
   .circle-row h3 span{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#93c5fd;display:block;margin-top:4px;font-family:'Segoe UI',Arial,sans-serif}
-  .circle-row p{color:#cbd5e1;font-size:12px;line-height:1.6;margin-top:6px;max-width:520px}
   .circle-row .go{
     font-size:11px;font-weight:800;white-space:nowrap;
     border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:999px;
   }
   .circle-row:hover .go{background:#fff;color:#1e1b4b;border-color:#fff}
 
-  /* QUOTE - IBA RIN KAY SOF */
-  .quote{
+  /* COMMUNITY NOTE - HINDI QUOTE, HINDI GALING KAY DANE */
+  .community-note{
     background:#1e1b4b;border:1px solid rgba(255,255,255,.12);
-    border-radius:20px;padding:26px;text-align:left;
+    border-radius:20px;padding:28px;
     display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
   }
-  .quote h2{font-size:24px;line-height:1.3}
-  .quote h2 em{color:#f9a8d4;font-style:italic}
-  .quote p{color:#cbd5e1;font-size:12px;margin-top:8px}
-  .quote .big{font-family:Georgia,serif;font-size:52px;line-height:1;color:#f9a8d4}
+  .community-note .label{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#f9a8d4;text-transform:uppercase}
+  .community-note h2{font-size:24px;line-height:1.3;margin-top:8px}
+  .community-note h2 em{color:#f9a8d4;font-style:italic}
+  .community-note p{color:#cbd5e1;font-size:13px;line-height:1.7;margin-top:10px}
+  .community-note .big{font-family:Georgia,serif;font-size:52px;line-height:1;color:#f9a8d4;text-align:center}
 
   footer{text-align:center;padding:28px 20px 36px;color:#94a3b8;font-size:11px;border-top:1px solid rgba(255,255,255,.1);margin-top:8px}
   footer a{color:#fff;font-weight:700;margin:0 8px}
@@ -88,7 +83,7 @@
     .circle-intro{grid-template-columns:1fr}
     .circle-row{grid-template-columns:40px 1fr}
     .circle-row .go{grid-column:2}
-    .quote{grid-template-columns:1fr}
+    .community-note{grid-template-columns:1fr}
     .circle-row h3{font-size:19px}
   }
 </style>
@@ -116,14 +111,14 @@
       <h1>No leader<br><em>stands alone.</em></h1>
     </div>
     <div class="hero-side">
-      <p>My community is not a list of names. It is the people who <b>sit beside me, grow with me, and remind me why I lead.</b><br><br>These are my seatmates in STEM 12 — J. Limpengco. Visit their portfolios too.</p>
+      <p>These are my seatmates in STEM 12 — J. Limpengco. Visit their portfolios too.</p>
     </div>
   </div>
 
   <div class="circle-intro">
     <div>
       <h2>My circle, <em>my strength.</em></h2>
-      <p>Leadership is not about being alone at the top. It is about growing with the people around you — learning from them, supporting them, and building something better together.</p>
+      <p>Leadership grows with the people around you — learning together, supporting each other, and building something better as a class.</p>
     </div>
     <div class="circle-stats">
       <div><b>05</b><span>SEATMATES</span></div>
@@ -140,59 +135,47 @@
     </div>
 
     <div class="circle-list">
-      <!-- PALITAN MO YUNG # NG LINK NG PORTFOLIO NILA -->
+      <!-- PALITAN MO YUNG # NG LINK NG PORTFOLIO NILA - NAME LANG, WALANG DESCRIPTION -->
       <a class="circle-row" href="#">
         <span class="num">01</span>
-        <div>
-          <h3>Angel Gariza <span>SEATMATE • STEM 12</span></h3>
-          <p>The one who keeps the energy up — always ready to help, always ready to laugh.</p>
-        </div>
+        <h3>Angel Gariza <span>SEATMATE • STEM 12</span></h3>
         <span class="go">VISIT →</span>
       </a>
 
       <a class="circle-row" href="#">
         <span class="num">02</span>
-        <div>
-          <h3>Maria Antonette De Guzman <span>SEATMATE • STEM 12</span></h3>
-          <p>Calm, steady, and thoughtful — the kind of presence that makes a group feel safe.</p>
-        </div>
+        <h3>Maria Antonette De Guzman <span>SEATMATE • STEM 12</span></h3>
         <span class="go">VISIT →</span>
       </a>
 
       <a class="circle-row" href="#">
         <span class="num">03</span>
-        <div>
-          <h3>Evangilyn Berches <span>SEATMATE • STEM 12</span></h3>
-          <p>Hardworking and sincere — someone you can count on when it matters most.</p>
-        </div>
+        <h3>Evangilyn Berches <span>SEATMATE • STEM 12</span></h3>
         <span class="go">VISIT →</span>
       </a>
 
       <a class="circle-row" href="#">
         <span class="num">04</span>
-        <div>
-          <h3>Geanna Bongbongga <span>SEATMATE • STEM 12</span></h3>
-          <p>Creative and warm — brings ideas and lightness to every group work.</p>
-        </div>
+        <h3>Geanna Bongbongga <span>SEATMATE • STEM 12</span></h3>
         <span class="go">VISIT →</span>
       </a>
 
       <a class="circle-row" href="#">
         <span class="num">05</span>
-        <div>
-          <h3>Biajoy Garde <span>SEATMATE • STEM 12</span></h3>
-          <p>Bold and genuine — not afraid to speak up, not afraid to be herself.</p>
-        </div>
+        <h3>Biajoy Garde <span>SEATMATE • STEM 12</span></h3>
         <span class="go">VISIT →</span>
       </a>
     </div>
   </div>
 
+  <!-- COMMUNITY NOTE - HINDI QUOTE, HINDI GALING KAY DANE -->
   <div class="section">
-    <div class="quote">
+    <div class="community-note">
       <div>
-        <h2>“I don't lead <em>alone.</em> I lead <em>with them.</em>”</h2>
-        <p>— Juliekisha Dane R. Reyes • STEM 12 - J. Limpengco</p>
+        <div class="label">About Community</div>
+        <h2>A community is built <em>together.</em></h2>
+        <p>Community is about showing up for each other — in class, in group work, in school activities, and in everyday moments. It grows when people learn together, support each other, and share the same goals.</p>
+        <p>This page is a space to meet the people who share the same classroom, the same journey, and the same school year.</p>
       </div>
       <div class="big">05</div>
     </div>
