@@ -1,421 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery | les yeux de sof</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #0a0a0a;
-      color: #f5f5f5;
-      font-family: Georgia, serif;
-      overflow-x: hidden;
-    }
-
-    .bg-img {
-      position: fixed; inset: 0; z-index: -2;
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-    .bg-overlay {
-      position: fixed; inset: 0; z-index: -1;
-      background: rgba(0,0,0,.82);
-    }
-
-    .back {
-      display: inline-block;
-      margin: 18px 0 0 25px;
-      font-family: Arial; font-size: 12px; letter-spacing: 1px;
-      color: #fff; text-decoration: none;
-      border: 1px solid rgba(255,255,255,.3);
-      background: rgba(255,255,255,.08);
-      padding: 8px 14px; border-radius: 20px;
-    }
-    .back:hover { background: #c1121f; border-color: #c1121f; }
-
-    header {
-      padding: 12px 25px 20px;
-      text-align: center;
-      border-bottom: 1px solid #222;
-      background: rgba(0,0,0,.55);
-      backdrop-filter: blur(8px);
-      position: relative; z-index: 10;
-    }
-    header .scene { font-size: 22px; letter-spacing: 2px; }
-    header p { font-family: Arial; font-size: 13px; color: #aaa; margin-top: 6px; }
-
-    nav {
-      display: flex; gap: 8px; justify-content: center;
-      flex-wrap: wrap; margin-top: 14px;
-    }
-    nav a {
-      color: #fff; text-decoration: none;
-      border: 1px solid rgba(255,255,255,.25);
-      background: rgba(255,255,255,.08);
-      padding: 9px 15px; border-radius: 20px;
-      font-size: 13px; font-family: Arial;
-    }
-    nav a:hover, nav a.active {
-      background: #c1121f; border-color: #c1121f;
-    }
-
-    .controls {
-      display: flex; gap: 8px; justify-content: center;
-      flex-wrap: wrap; padding: 18px 14px 0;
-      position: relative; z-index: 10;
-    }
-    .controls button {
-      font-family: Arial; font-size: 12px; letter-spacing: 1px;
-      padding: 10px 14px; border-radius: 20px;
-      border: 1px solid rgba(255,255,255,.25);
-      background: rgba(255,255,255,.08);
-      color: #fff; cursor: pointer;
-    }
-    .controls button.active {
-      background: #c1121f; border-color: #c1121f; font-weight: bold;
-    }
-
-    .hint {
-      text-align: center; font-family: Arial;
-      font-size: 11px; letter-spacing: 1px; color: #888;
-      padding: 10px 20px 0; position: relative; z-index: 10;
-    }
-
-    /* DESKTOP - DRAGGABLE WALL */
-    .wall {
-      position: relative; width: 100%; height: 1450px;
-      margin: 10px auto 20px; max-width: 1100px;
-      overflow: hidden; touch-action: none;
-    }
-    .photo {
-      position: absolute; width: 220px;
-      background: #fff; color: #111;
-      padding: 10px; border-radius: 6px;
-      box-shadow: 0 18px 35px rgba(0,0,0,.6);
-      cursor: grab; user-select: none; touch-action: none;
-    }
-    .photo:active { cursor: grabbing; }
-    .photo img, .photo video {
-      width: 100%; height: 170px;
-      object-fit: cover; display: block;
-      background: #000; pointer-events: none;
-    }
-    .photo .cap {
-      font-family: Arial; font-size: 12px;
-      text-align: center; padding: 9px 2px 4px; line-height: 1.4;
-    }
-    .photo .cap small { display: block; font-size: 10px; color: #888; margin-top: 2px; }
-    .photo .play-badge {
-      position: absolute; top: 55px; left: 50%;
-      transform: translateX(-50%);
-      width: 52px; height: 52px;
-      background: rgba(193,18,31,.9); color: #fff;
-      border-radius: 50%; display: flex;
-      align-items: center; justify-content: center;
-      font-size: 20px; pointer-events: none;
-      border: 2px solid #fff; z-index: 2;
-    }
-    .photo .tape {
-      position: absolute; top: -10px; left: 50%;
-      transform: translateX(-50%) rotate(-3deg);
-      width: 78px; height: 22px;
-      background: rgba(255,235,180,.9);
-    }
-
-    .lightbox {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(0,0,0,.92);
-      display: none; align-items: center; justify-content: center;
-      flex-direction: column; padding: 20px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img, .lightbox video {
-      max-width: 92vw; max-height: 78vh;
-      object-fit: contain; border-radius: 10px;
-    }
-    .lightbox .cap { font-family: Arial; font-size: 13px; color: #ddd; margin-top: 14px; }
-    .lightbox .close {
-      position: absolute; top: 16px; right: 18px;
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.4);
-      background: rgba(255,255,255,.1); color: #fff;
-      font-size: 20px; cursor: pointer;
-    }
-
-    footer { text-align: center; padding: 20px; font-size: 12px; color: #888; font-family: Arial; }
-
-    /* CP - GRID, HINDI NA LUMALAGPAS */
-    @media (max-width: 700px) {
-      .wall {
-        height: auto !important; min-height: 0 !important;
-        display: grid !important;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px; padding: 14px;
-        overflow: visible !important;
-        touch-action: auto !important;
-        max-width: 100%;
-      }
-      .photo {
-        position: relative !important;
-        left: auto !important; top: auto !important;
-        transform: none !important;
-        width: 100% !important; margin: 0 !important;
-        cursor: pointer !important; touch-action: auto !important;
-      }
-      .photo img, .photo video { height: 130px !important; aspect-ratio: 4/3; }
-      .photo .tape { display: none; }
-      .photo .play-badge { width: 44px; height: 44px; font-size: 18px; top: 42px; }
-      header { padding: 12px 12px 18px; }
-      nav a { padding: 8px 11px; font-size: 12px; }
-      .back { margin-left: 16px; }
-      .controls button { padding: 9px 12px; font-size: 11px; }
-    }
-    @media (max-width: 360px) {
-      .wall { grid-template-columns: 1fr; }
-      .photo img, .photo video { height: 200px !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — extraorDANEary</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#070818;color:#fff;overflow-x:hidden}
+  .aura-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 0%,rgba(236,72,153,.4),transparent 45%),#070818}
+  .topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);padding:10px 10px 10px 18px;border-radius:999px;z-index:50}
+  .logo{font-weight:900;font-size:18px}.logo span{color:#f472b6}.logo em{color:#a78bfa;font-style:normal}
+  .topbar nav{display:flex;gap:4px}.topbar nav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:9px 13px;border-radius:999px}
+  .topbar nav a.active,.topbar nav a:hover{background:#fff;color:#1e1b4b}
+  .top-cta{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px}
+  .wrap{max-width:1120px;margin:0 auto;padding:120px 20px 30px}
+  .head{text-align:center}.head h1{font-size:44px;letter-spacing:-1px}.head h1 span{color:#f472b6}
+  .head p{color:#94a3b8;font-size:13px;margin-top:8px}
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+  .filters button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+  .filters button.active{background:#fff;color:#1e1b4b}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:10px;cursor:pointer}
+  .item img,.item video{width:100%;height:240px;object-fit:cover;border-radius:14px;background:#1e1b4b;display:block}
+  .item b{display:block;margin-top:10px;font-size:13px}
+  .item span{font-size:11px;color:#94a3b8}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img,.lightbox video{max-width:92vw;max-height:78vh;border-radius:16px}
+  .lightbox p{margin-top:12px;font-size:13px;color:#ddd}
+  .lightbox button{position:absolute;top:16px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}
+  footer{text-align:center;padding:30px;color:#94a3b8;font-size:12px}
+  @media(max-width:820px){.topbar nav{display:none}.grid{grid-template-columns:1fr 1fr}.item img,.item video{height:170px}}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}.head h1{font-size:32px}}
+</style>
 </head>
 <body>
-
-  <img class="bg-img" src="sof-bg.jpg">
-  <div class="bg-overlay"></div>
-
-  <a class="back" href="index.html">← BACK TO HOME</a>
-
-  <header>
-    <div class="scene">SCENE 04 — GALLERY</div>
-    <p id="gallerySub">Draggable Photo Wall sa desktop — Grid sa CP para lahat kita.</p>
-    <nav>
-      <a href="about.html">About</a>
-      <a href="mil.html">MIL</a>
-      <a href="emtech.html">EmTech</a>
-      <a href="gallery.html" class="active">Gallery</a>
-      <a href="community.html">Community</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <div class="controls">
-    <button class="active" data-filter="all" onclick="filterWall('all', this)">ALL</button>
-    <button data-filter="photo" onclick="filterWall('photo', this)">PHOTOS</button>
-    <button data-filter="clip" onclick="filterWall('clip', this)">SHORT CLIPS</button>
-    <button onclick="shuffleWall()" id="shuffleBtn">↻ SHUFFLE WALL</button>
-    <button onclick="resetWall()" id="resetBtn">RESET</button>
+<div class="aura-bg"></div>
+<div class="topbar">
+  <div class="logo">extraor<span>DANE</span><em>ary</em></div>
+  <nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html" class="active">GALLERY</a><a href="community.html">COMMUNITY</a></nav>
+  <a class="top-cta" href="contact.html">SAY HI →</a>
+</div>
+<div class="wrap">
+  <div class="head"><h1>Gallery of <span>Dane</span></h1><p>My aura in photos — girly, powerful, ardent. Tap to view fullscreen.</p></div>
+  <div class="filters">
+    <button class="active" onclick="filterGallery('all',this)">ALL</button>
+    <button onclick="filterGallery('photo',this)">PHOTOS</button>
+    <button onclick="filterGallery('clip',this)">CLIPS</button>
   </div>
-
-  <div class="hint" id="hintText">✦ DRAG ANY PHOTO / CLIP TO MOVE IT • TAP A PHOTO TO VIEW FULLSCREEN • TAP A CLIP TO PLAY ✦</div>
-
-  <div class="wall" id="wall">
-    <div class="photo" data-type="photo"><img src="1.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 01</small></div></div>
-    <div class="photo" data-type="photo"><img src="2.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 02</small></div></div>
-    <div class="photo" data-type="photo"><img src="3.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 03</small></div></div>
-    <div class="photo" data-type="photo"><img src="4.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 04</small></div></div>
-    <div class="photo" data-type="photo"><img src="5.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 05</small></div></div>
-    <div class="photo" data-type="photo"><img src="6.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 06</small></div></div>
-    <div class="photo" data-type="photo"><img src="7.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 07</small></div></div>
-    <div class="photo" data-type="photo"><img src="8.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 08</small></div></div>
-    <div class="photo" data-type="photo"><img src="9.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 09</small></div></div>
-    <div class="photo" data-type="photo"><img src="10.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 10</small></div></div>
-    <div class="photo" data-type="photo"><img src="11.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 11</small></div></div>
-    <div class="photo" data-type="photo"><img src="12.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 12</small></div></div>
-    <div class="photo" data-type="photo"><img src="13.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 13</small></div></div>
-    <div class="photo" data-type="photo"><img src="14.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 14</small></div></div>
-    <div class="photo" data-type="photo"><img src="15.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 15</small></div></div>
-    <div class="photo" data-type="photo"><img src="16.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 16</small></div></div>
-    <div class="photo" data-type="photo"><img src="17.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 17</small></div></div>
-    <div class="photo" data-type="photo"><img src="18.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 18</small></div></div>
-    <div class="photo" data-type="photo"><img src="19.jpg" loading="lazy"><div class="cap">LES YEUX DE SOF<small>PHOTO • 19</small></div></div>
-
-    <div class="photo" data-type="clip">
-      <video src="a.mp4#t=0.1" muted loop playsinline preload="auto"></video>
-      <div class="play-badge">▶</div>
-      <div class="cap">SHORT CLIP A<small>CLIP • TAP TO PLAY</small></div>
-    </div>
-    <div class="photo" data-type="clip">
-      <video src="b.mp4#t=0.1" muted loop playsinline preload="auto"></video>
-      <div class="play-badge">▶</div>
-      <div class="cap">SHORT CLIP B<small>CLIP • TAP TO PLAY</small></div>
-    </div>
+  <div class="grid" id="grid">
+    <div class="item" data-type="photo" onclick="openLB('dane1.jpg','DANE • 01 — My Aura')"><img src="dane1.jpg"><b>DANE • 01</b><span>PHOTO • My Aura</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane2.jpg','DANE • 02 — Powerful')"><img src="dane2.jpg"><b>DANE • 02</b><span>PHOTO • Powerful</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane3.jpg','DANE • 03 — Girly')"><img src="dane3.jpg"><b>DANE • 03</b><span>PHOTO • Girly</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane4.jpg','DANE • 04 — Leader')"><img src="dane4.jpg"><b>DANE • 04</b><span>PHOTO • Leader</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane5.jpg','DANE • 05 — Ardent')"><img src="dane5.jpg"><b>DANE • 05</b><span>PHOTO • Ardent</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane6.jpg','DANE • 06 — Future Doctor')"><img src="dane6.jpg"><b>DANE • 06</b><span>PHOTO • Future Doctor</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane7.jpg','DANE • 07 — Model Mode')"><img src="dane7.jpg"><b>DANE • 07</b><span>PHOTO • Model Mode</span></div>
+    <div class="item" data-type="photo" onclick="openLB('dane8.jpg','DANE • 08 — Travel')"><img src="dane8.jpg"><b>DANE • 08</b><span>PHOTO • Travel</span></div>
+    <div class="item" data-type="clip" onclick="openLB('dane-clip1.mp4','DANE CLIP • Dancing')"><video src="dane-clip1.mp4#t=0.1" muted preload="auto"></video><b>CLIP • Dancing</b><span>CLIP • Tap to Play</span></div>
+    <div class="item" data-type="clip" onclick="openLB('dane-clip2.mp4','DANE CLIP • Speaking')"><video src="dane-clip2.mp4#t=0.1" muted preload="auto"></video><b>CLIP • Speaking</b><span>CLIP • Tap to Play</span></div>
   </div>
-
-  <footer>© 2026 Princess Sofhia M. Badillo. All Rights Reserved.</footer>
-
-  <div class="lightbox" id="lightbox">
-    <button class="close" onclick="closeLightbox()">✕</button>
-    <img id="lightImg" src="" style="display:none;">
-    <video id="lightVideo" controls autoplay loop playsinline style="display:none;"></video>
-    <div class="cap" id="lightCap"></div>
-  </div>
-
-  <script>
-    var wall = document.getElementById('wall');
-    var z = 10;
-    var photos = Array.from(document.querySelectorAll('.photo'));
-    var isMobile = window.innerWidth <= 700;
-
-    if (isMobile) {
-      document.getElementById('gallerySub').textContent = 'Grid Gallery sa CP — lahat kita, swipe down lang.';
-      document.getElementById('hintText').textContent = '✦ TAP A PHOTO TO VIEW FULLSCREEN • TAP A CLIP TO PLAY ✦';
-      document.getElementById('shuffleBtn').style.display = 'none';
-      document.getElementById('resetBtn').style.display = 'none';
-    } else {
-      var desktopPos = [
-        [2,20,-6],[24,90,4],[46,20,-3],[68,90,5],[84,20,-5],
-        [5,310,3],[27,380,-4],[49,310,2],[70,380,-3],[84,310,4],
-        [2,610,-4],[24,680,3],[46,610,-2],[68,680,4],[84,610,-3],
-        [10,910,4],[32,980,-4],[54,910,3],[76,980,-3],
-        [20,1210,-3],[55,1210,3]
-      ];
-      photos.forEach(function(p,i){
-        if (desktopPos[i]) {
-          p.style.left = desktopPos[i][0] + '%';
-          p.style.top = desktopPos[i][1] + 'px';
-          p.style.transform = 'rotate(' + desktopPos[i][2] + 'deg)';
-          if (!p.querySelector('.tape')) {
-            var tape = document.createElement('div');
-            tape.className = 'tape';
-            p.prepend(tape);
-          }
-        }
-      });
-    }
-
-    var initial = photos.map(function(p){
-      return { left: p.style.left, top: p.style.top, rot: p.style.transform };
+</div>
+<div class="lightbox" id="lb"><button onclick="closeLB()">✕</button><img id="lbImg" style="display:none"><video id="lbVid" controls autoplay loop playsinline style="display:none"></video><p id="lbCap"></p></div>
+<footer>© 2026 Juliekisha Dane R. Reyes • extraorDANEary</footer>
+<script>
+  function filterGallery(t,btn){
+    document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.item').forEach(el=>{
+      el.style.display = (t==='all' || el.getAttribute('data-type')===t) ? '' : 'none';
     });
-
-    document.querySelectorAll('.photo video').forEach(function(v){
-      v.load();
-      v.addEventListener('loadeddata', function(){
-        try { v.currentTime = 0.1; } catch(e){}
-        v.pause();
-      });
-    });
-
-    photos.forEach(function(photo){
-      if (isMobile) {
-        photo.addEventListener('click', function(){
-          var vid = photo.querySelector('video');
-          if (vid) {
-            if (vid.paused) {
-              vid.muted = true;
-              var pr = vid.play();
-              if (pr) pr.catch(function(){});
-              photo.querySelector('.play-badge').style.display = 'none';
-            } else {
-              vid.pause();
-              photo.querySelector('.play-badge').style.display = 'flex';
-            }
-          } else {
-            var img = photo.querySelector('img');
-            openLightbox(img.src, photo.querySelector('.cap').textContent);
-          }
-        });
-        return;
-      }
-
-      var startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false, moved = false;
-      photo.addEventListener('pointerdown', function(e){
-        dragging = true; moved = false; z++; photo.style.zIndex = z;
-        startX = e.clientX; startY = e.clientY;
-        origLeft = photo.offsetLeft; origTop = photo.offsetTop;
-        photo.setPointerCapture(e.pointerId);
-      });
-      photo.addEventListener('pointermove', function(e){
-        if (!dragging) return;
-        var dx = e.clientX - startX; var dy = e.clientY - startY;
-        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-        var newLeft = origLeft + dx; var newTop = origTop + dy;
-        newLeft = Math.max(0, Math.min(wall.clientWidth - photo.offsetWidth, newLeft));
-        newTop = Math.max(0, Math.min(wall.clientHeight - photo.offsetHeight, newTop));
-        photo.style.left = newLeft + 'px';
-        photo.style.top = newTop + 'px';
-      });
-      photo.addEventListener('pointerup', function(){
-        dragging = false;
-        if (!moved) {
-          var vid = photo.querySelector('video');
-          if (vid) {
-            if (vid.paused) { vid.play(); photo.querySelector('.play-badge').style.display = 'none'; }
-            else { vid.pause(); photo.querySelector('.play-badge').style.display = 'flex'; }
-          } else {
-            var img = photo.querySelector('img');
-            openLightbox(img.src, photo.querySelector('.cap').textContent);
-          }
-        }
-      });
-    });
-
-    function filterWall(type, btn){
-      document.querySelectorAll('.controls button[data-filter]').forEach(function(b){ b.classList.remove('active'); });
-      if (btn) btn.classList.add('active');
-
-      photos.forEach(function(p){
-        var show = (type === 'all' || p.getAttribute('data-type') === type);
-        p.style.display = show ? '' : 'none';
-        if (show && p.getAttribute('data-type') === 'clip') {
-          var v = p.querySelector('video');
-          if (v) { v.load(); v.pause(); }
-        }
-      });
-
-      if (type === 'clip') {
-        setTimeout(function(){
-          var firstClip = document.querySelector('.photo[data-type="clip"]');
-          if (firstClip) firstClip.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 80);
-      } else {
-        setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }, 80);
-      }
-    }
-
-    function shuffleWall(){
-      if (isMobile) return;
-      photos.forEach(function(p){
-        var maxL = wall.clientWidth - p.offsetWidth - 10;
-        var maxT = wall.clientHeight - p.offsetHeight - 10;
-        p.style.left = (Math.random() * Math.max(0, maxL)) + 'px';
-        p.style.top = (Math.random() * Math.max(0, maxT)) + 'px';
-        p.style.transform = 'rotate(' + (Math.random() * 12 - 6).toFixed(1) + 'deg)';
-        z++; p.style.zIndex = z;
-      });
-    }
-
-    function resetWall(){
-      if (isMobile) return;
-      photos.forEach(function(p, i){
-        p.style.left = initial[i].left;
-        p.style.top = initial[i].top;
-        p.style.transform = initial[i].rot;
-        p.style.display = '';
-        var vid = p.querySelector('video');
-        if (vid) { vid.pause(); p.querySelector('.play-badge').style.display = 'flex'; }
-      });
-    }
-
-    function openLightbox(src, cap){
-      var img = document.getElementById('lightImg');
-      var vid = document.getElementById('lightVideo');
-      img.style.display = 'none'; vid.style.display = 'none'; vid.pause();
-      if (src.endsWith('.mp4')) { vid.src = src; vid.style.display = 'block'; vid.play(); }
-      else { img.src = src; img.style.display = 'block'; }
-      document.getElementById('lightCap').textContent = cap;
-      document.getElementById('lightbox').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox(){
-      document.getElementById('lightbox').classList.remove('open');
-      document.body.style.overflow = '';
-      document.getElementById('lightVideo').pause();
-    }
-    document.getElementById('lightbox').addEventListener('click', function(e){
-      if (e.target.id === 'lightbox') closeLightbox();
-    });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
+  }
+  function openLB(src,cap){
+    var img=document.getElementById('lbImg'), vid=document.getElementById('lbVid');
+    img.style.display='none'; vid.style.display='none'; vid.pause();
+    if(src.endsWith('.mp4')){ vid.src=src; vid.style.display='block'; vid.play(); }
+    else { img.src=src; img.style.display='block'; }
+    document.getElementById('lbCap').textContent=cap;
+    document.getElementById('lb').classList.add('open');
+  }
+  function closeLB(){ document.getElementById('lb').classList.remove('open'); document.getElementById('lbVid').pause(); }
+  document.getElementById('lb').addEventListener('click',e=>{ if(e.target.id==='lb') closeLB(); });
+</script>
 </body>
 </html>
