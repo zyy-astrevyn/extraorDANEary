@@ -8,24 +8,22 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     font-family:'Segoe UI',Arial,sans-serif;
-    background:#070818;color:#fff;overflow-x:hidden;
+    background:#0a0e1f;color:#fff;overflow-x:hidden;
     line-height:1.6;
   }
   a{text-decoration:none;color:inherit}
   h1,h2,h3{font-family:Georgia,serif;font-weight:400}
 
-  /* NAVY BLUE DESIGN - MAS KITA NA */
+  /* NAVY - BAWAS NG KAUNTI, MAS MUTED NA */
   .navy-bg{
     position:fixed;inset:0;z-index:-2;
     background:
-      radial-gradient(circle at 15% 5%, rgba(30,58,138,.85), transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(76,29,149,.55), transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(30,27,75,.9), transparent 60%),
-      #070818;
+      radial-gradient(circle at 15% 5%, rgba(30,58,138,.35), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(76,29,149,.22), transparent 45%),
+      #0a0e1f;
   }
-  .navy-line{height:3px;background:linear-gradient(90deg,#1e3a8a,#312e81,#a855f7,#ec4899);}
 
-  /* NAV BAR - GALING SA ABOUT.HTML MO, YAN NA GAMIT NATIN */
+  /* NAV BAR - GALING SA ABOUT.HTML MO */
   .topbar{
     position:fixed;top:14px;left:50%;transform:translateX(-50%);
     width:min(1120px,calc(100% - 24px));
@@ -45,7 +43,7 @@
 
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-  /* BUNGAD - PINALAKI PA, MAS IMPACTFUL */
+  /* BUNGAD - MALAKI PA RIN */
   .hero{
     display:grid;grid-template-columns:1.05fr .95fr;
     gap:56px;align-items:center;
@@ -53,7 +51,7 @@
   }
   .eyebrow{
     display:inline-block;
-    background:#1e3a8a;border:1px solid rgba(255,255,255,.18);
+    background:#1e3a8a;border:1px solid rgba(255,255,255,.14);
     padding:7px 12px;border-radius:999px;
     font-size:11px;font-weight:800;letter-spacing:2px;color:#bfdbfe;text-transform:uppercase;
   }
@@ -71,8 +69,8 @@
     font-size:13px;font-weight:800;border:none;cursor:pointer;
   }
   .btn-light{
-    background:rgba(255,255,255,.08);color:#fff;
-    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);color:#fff;
+    border:1px solid rgba(255,255,255,.15);
     padding:14px 24px;border-radius:999px;
     font-size:13px;font-weight:700;cursor:pointer;
   }
@@ -80,13 +78,12 @@
   .hero-img{
     width:100%;height:560px;object-fit:cover;
     border-radius:24px;background:#1e3a8a;display:block;
-    border:1px solid rgba(255,255,255,.15);
-    box-shadow:0 24px 60px rgba(0,0,0,.5);
+    border:1px solid rgba(255,255,255,.12);
   }
   .motto-overlay{
     position:absolute;left:0;right:0;bottom:0;
     padding:56px 22px 22px;
-    background:linear-gradient(to top, rgba(8,6,22,.95), rgba(30,27,75,.45) 55%, transparent);
+    background:linear-gradient(to top, rgba(8,6,22,.92), rgba(10,14,31,.25) 55%, transparent);
     border-radius:0 0 24px 24px;
   }
   .motto-overlay span{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#f9a8d4;text-transform:uppercase}
@@ -95,51 +92,49 @@
   .motto-overlay p{font-size:12px;color:#e9d5ff;margin-top:6px}
 
   /* SECTION */
-  .section{padding:36px 0}
-  .section-head{margin-bottom:18px;max-width:720px}
+  .section{padding:32px 0}
+  .section-head{margin-bottom:16px;max-width:720px}
   .section-head span{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#f9a8d4;text-transform:uppercase}
-  .section-head h2{font-size:32px;letter-spacing:-.5px;margin-top:8px;line-height:1.1}
+  .section-head h2{font-size:28px;letter-spacing:-.5px;margin-top:8px;line-height:1.1}
   .section-head p{color:#cbd5e1;font-size:13px;margin-top:6px}
-  .link-more{font-size:11px;font-weight:800;color:#fff;border-bottom:2px solid #f472b6;padding-bottom:2px;display:inline-block;margin-top:12px}
+  .link-more{font-size:11px;font-weight:800;color:#fff;border-bottom:1.5px solid #f472b6;padding-bottom:2px;display:inline-block;margin-top:10px}
 
-  /* ADVOCACY - EXACT WORDS NI DANE, NAVY CARD */
+  /* ADVOCACY - SHORT LANG, HINDI NA BUO */
   .advocacy{
-    background:linear-gradient(135deg,#1e1b4b 0%, #1e3a8a 55%, #4c1d95 100%);
-    border:1px solid rgba(255,255,255,.15);
-    border-radius:22px;padding:32px;
+    background:#1e1b4b;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;padding:26px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;
   }
   .advocacy .label{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#f9a8d4;text-transform:uppercase}
   .advocacy blockquote{
-    font-family:Georgia,serif;font-size:24px;line-height:1.5;
-    margin:16px 0 12px;color:#fff;
+    font-family:Georgia,serif;font-size:21px;line-height:1.5;
+    margin:12px 0 0;color:#fff;
   }
   .advocacy blockquote em{color:#f9a8d4;font-style:italic}
-  .advocacy .attr{font-size:11px;color:#e9d5ff;letter-spacing:1px;font-weight:700}
-  .advocacy .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .advocacy .pill-row span{
-    font-size:11px;font-weight:700;letter-spacing:.5px;
-    padding:6px 11px;border-radius:999px;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
-  }
+  .advocacy .side{border-left:1px solid rgba(255,255,255,.12);padding-left:20px}
+  .advocacy .side p{font-size:12px;color:#cbd5e1;line-height:1.7}
+  .advocacy .side b{color:#fff}
 
-  /* TEASER - ONE WORD LANG, WALANG OVERVIEW, WALANG DETAILS */
-  .teaser-list{display:flex;flex-direction:column;gap:10px}
-  .teaser-row{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    background:#1e1b4b;border:1px solid rgba(255,255,255,.12);
-    border-radius:14px;padding:16px 18px;
+  /* EXPLORE - IBANG DESIGN NA, HINDI NA GLIMPSE LIST */
+  .explore-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .explore-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:16px;padding:18px;
+    display:block;
   }
-  .teaser-row:hover{border-color:#f472b6}
-  .teaser-row .left{display:flex;align-items:center;gap:16px;min-width:0}
-  .teaser-row .num{font-size:11px;font-weight:800;color:#93c5fd;letter-spacing:1px;white-space:nowrap}
-  .teaser-row .big-word{font-family:Georgia,serif;font-size:24px;line-height:1;white-space:nowrap}
-  .teaser-row .big-word em{color:#f9a8d4;font-style:italic}
-  .teaser-row .hint{font-size:12px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .teaser-row .arrow{font-size:11px;font-weight:800;white-space:nowrap;border-bottom:1.5px solid #f472b6;padding-bottom:1px}
+  .explore-card:hover{border-color:rgba(244,114,182,.6);background:rgba(255,255,255,.07)}
+  .explore-card .tag{font-size:10px;font-weight:800;letter-spacing:2px;color:#93c5fd}
+  .explore-card h3{font-size:19px;margin:10px 0 6px;line-height:1.2}
+  .explore-card h3 em{color:#f9a8d4;font-style:italic}
+  .explore-card p{font-size:12px;color:#cbd5e1;line-height:1.6}
+  .explore-card .go{font-size:11px;font-weight:800;margin-top:12px;display:block;color:#fff}
+  .explore-card .go span{color:#f472b6}
 
-  /* MUSIC - COMPACT, DP NA YUNG PIC */
+  /* MUSIC - COMPACT, WALANG NOTE */
   .music{
-    background:#1e1b4b;border:1px solid rgba(255,255,255,.14);
+    background:#1e1b4b;border:1px solid rgba(255,255,255,.12);
     border-radius:16px;padding:16px;
     display:flex;gap:16px;align-items:center;
   }
@@ -153,13 +148,10 @@
   .player-btns{display:flex;gap:6px;align-items:center;flex-shrink:0}
   .player-btns button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px}
   .player-btns button.main{background:#fff;color:#1e1b4b;width:44px;height:44px;font-size:16px;border:none}
-  .song-credit{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;line-height:1.6;color:#cbd5e1}
-  .song-credit b{color:#fff}
-  .song-credit a{color:#f9a8d4;text-decoration:underline}
-  .fav-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .fav-row span{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+  .song-credit{margin-top:10px;font-size:11px;line-height:1.6;color:#94a3b8}
+  .song-credit b{color:#cbd5e1}
 
-  /* GUESTBOOK - WALANG MOCK, WALANG DETAILS */
+  /* GUESTBOOK */
   .guestbook{
     background:#1e1b4b;border:1px solid rgba(255,255,255,.12);
     border-radius:16px;padding:20px;
@@ -191,20 +183,18 @@
     .music img{width:56px;height:56px}
     .player-btns{width:100%}
     .guestbook{grid-template-columns:1fr}
+    .advocacy{grid-template-columns:1fr}
+    .advocacy .side{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+    .explore-grid{grid-template-columns:1fr}
     .hero-img{height:380px}
     .motto-overlay h3{font-size:26px}
-    .advocacy{padding:22px}
-    .advocacy blockquote{font-size:20px}
-    .teaser-row{flex-wrap:wrap}
-    .teaser-row .hint{display:none}
+    .advocacy blockquote{font-size:19px}
   }
 </style>
 </head>
 <body>
 <div class="navy-bg"></div>
-<div class="navy-line"></div>
 
-<!-- NAV BAR - GALING SA ABOUT.HTML MO -->
 <div class="topbar">
   <div class="logo">extraor<span>DANE</span><em>ary</em></div>
   <nav>
@@ -219,7 +209,6 @@
 </div>
 
 <div class="wrap">
-  <!-- BUNGAD - PINALAKI -->
   <div class="hero">
     <div>
       <span class="eyebrow">STEM 12 • J. Limpengco • Laguna Senior High School</span>
@@ -231,7 +220,6 @@
       </div>
     </div>
     <div class="hero-img-wrap">
-      <!-- DP NA YUNG PROFILE PIC -->
       <img class="hero-img" src="dp.jpg" alt="Juliekisha Dane R. Reyes">
       <div class="motto-overlay">
         <span>My Motto</span>
@@ -241,76 +229,83 @@
     </div>
   </div>
 
-  <!-- ADVOCACY - EXACT WORDS -->
+  <!-- ADVOCACY - SHORT LANG, HINDI NA BUO -->
   <div class="section" id="advocacy">
     <div class="advocacy">
-      <div class="label">My Advocacy • Oplan Kalusugan sa DepEd</div>
-      <blockquote>
-        “I advocate for Oplan Kalusugan sa DepEd because every healthy learner deserves the opportunity to <em>thrive</em>, achieve their dreams, and build a brighter future through accessible and inclusive school health programs. At the same time, I believe that pursuing my personal interests with purpose allows me to grow as an individual and become a more passionate, empowered advocate who can <em>inspire others</em> to make a meaningful difference.”
-      </blockquote>
-      <div class="attr">— JULIEKISHA DANE R. REYES • PRESIDENT, OKD</div>
-      <div class="pill-row">
-        <span>HEALTH</span><span>INCLUSIVE</span><span>PURPOSE</span><span>EMPOWERED</span>
+      <div>
+        <div class="label">My Advocacy</div>
+        <blockquote>“Every healthy learner deserves the opportunity to <em>thrive</em>.”</blockquote>
       </div>
-      <a class="link-more" href="about.html">READ FULL IN ABOUT →</a>
+      <div class="side">
+        <p>I advocate for <b>Oplan Kalusugan sa DepEd</b> — for accessible and inclusive school health programs that help every learner thrive, dream, and build a brighter future.</p>
+        <a class="link-more" href="about.html">READ FULL IN ABOUT →</a>
+      </div>
     </div>
   </div>
 
-  <!-- TEASER LANG - WALANG OVERVIEW, WALANG DETAILS -->
+  <!-- EXPLORE - IBANG DESIGN, IBANG WORDING, HINDI NA GLIMPSE -->
   <div class="section">
     <div class="section-head">
-      <span>Preview</span>
-      <h2>Just a glimpse.</h2>
-      <p>One word lang. Click mo para sa full story.</p>
+      <span>Explore</span>
+      <h2>Where to next?</h2>
+      <p>Choose a page. Each one tells a different part of my story.</p>
     </div>
-    <div class="teaser-list">
-      <a class="teaser-row" href="about.html">
-        <div class="left"><span class="num">01 • ABOUT</span><span class="big-word">Who is <em>Dane?</em></span><span class="hint">—</span></div>
-        <span class="arrow">READ FULL →</span>
+    <div class="explore-grid">
+      <a class="explore-card" href="about.html">
+        <span class="tag">01 — ABOUT</span>
+        <h3>Meet <em>Dane</em></h3>
+        <p>The person behind the portfolio.</p>
+        <span class="go">Continue <span>→</span></span>
       </a>
-      <a class="teaser-row" href="mil.html">
-        <div class="left"><span class="num">02 • MIL</span><span class="big-word">TRUTH.</span><span class="hint">—</span></div>
-        <span class="arrow">READ FULL →</span>
+      <a class="explore-card" href="mil.html">
+        <span class="tag">02 — MIL</span>
+        <h3>Learning to <em>see</em></h3>
+        <p>Media, information, and the truth behind them.</p>
+        <span class="go">Continue <span>→</span></span>
       </a>
-      <a class="teaser-row" href="emtech.html">
-        <div class="left"><span class="num">03 • EMTECH</span><span class="big-word">POWER.</span><span class="hint">—</span></div>
-        <span class="arrow">READ FULL →</span>
+      <a class="explore-card" href="emtech.html">
+        <span class="tag">03 — EMTECH</span>
+        <h3>Learning to <em>create</em></h3>
+        <p>Technology, and what I can build with it.</p>
+        <span class="go">Continue <span>→</span></span>
       </a>
-      <a class="teaser-row" href="gallery.html">
-        <div class="left"><span class="num">04 • GALLERY</span><span class="big-word">AURA.</span><span class="hint">—</span></div>
-        <span class="arrow">VIEW →</span>
+      <a class="explore-card" href="gallery.html">
+        <span class="tag">04 — GALLERY</span>
+        <h3>Moments in <em>frames</em></h3>
+        <p>Photos that say more than words.</p>
+        <span class="go">View <span>→</span></span>
       </a>
-      <a class="teaser-row" href="community.html">
-        <div class="left"><span class="num">05 • COMMUNITY</span><span class="big-word">PEOPLE.</span><span class="hint">—</span></div>
-        <span class="arrow">MEET →</span>
+      <a class="explore-card" href="community.html">
+        <span class="tag">05 — COMMUNITY</span>
+        <h3>The people <em>around me</em></h3>
+        <p>My seatmates, my class, my community.</p>
+        <span class="go">Meet them <span>→</span></span>
+      </a>
+      <a class="explore-card" href="contact.html">
+        <span class="tag">06 — CONTACT</span>
+        <h3>Let's <em>talk</em></h3>
+        <p>Questions, messages, collaborations.</p>
+        <span class="go">Say hi <span>→</span></span>
       </a>
     </div>
   </div>
 
-  <!-- MUSIC - THIS IS ME + FAVORITES -->
+  <!-- MUSIC - WALANG NOTE, CREDIT + 1 LINE DISCLAIMER LANG -->
   <div class="section" id="music">
     <div class="section-head">
       <span>Theme Song</span>
       <h2>My Theme Song</h2>
     </div>
     <div class="music">
-      <!-- DP NA RIN YUNG SONG PIC -->
       <img src="dp.jpg" alt="Dane">
       <div class="music-main">
         <h3>This Is Me — The Greatest Showman</h3>
-        <p>Dane's Theme Song • extraorDANEary</p>
+        <p>Also on repeat: The 1975 • Olivia Dean</p>
         <audio id="daneAudio" preload="metadata"><source src="dane-theme.mp3" type="audio/mpeg"></audio>
         <div class="progress" onclick="seekSong(event)"><i id="progressBar"></i></div>
         <div class="progress-label"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
-        <div class="fav-row">
-          <span>♡ ON REPEAT: The 1975</span>
-          <span>♡ ON REPEAT: Olivia Dean</span>
-        </div>
         <div class="song-credit">
-          <b>Song Credit:</b> “This Is Me” from The Greatest Showman — performed by Keala Settle, written by Benj Pasek & Justin Paul. <br>
-          <b>Also loving:</b> The 1975 • Olivia Dean — as featured artists on Dane's playlist.<br>
-          <b>Disclaimer:</b> This song is not owned by Juliekisha Dane R. Reyes. All rights belong to the original artists and copyright holders. This portfolio is a school project and is not for commercial use. For educational / portfolio purposes only. If you own this song and want it removed, please contact Dane via the Contact page.<br>
-          <b>Tip:</b> Mas safe kung royalty-free / free-use version yung i-upload mo — galing sa YouTube Audio Library, Pixabay Music, or free-use library.
+          <b>Credit:</b> “This Is Me” by Keala Settle • <b>Disclaimer:</b> For school portfolio use only. All rights belong to the original artists.
         </div>
       </div>
       <div class="player-btns">
@@ -321,7 +316,6 @@
     </div>
   </div>
 
-  <!-- GUESTBOOK - WALANG MOCK -->
   <div class="section">
     <div class="guestbook">
       <div>
