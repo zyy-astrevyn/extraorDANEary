@@ -40,13 +40,16 @@
   .advocacy blockquote{font-family:Georgia,serif;font-size:22px;line-height:1.55;margin:16px 0 12px;color:#fff}
   .advocacy blockquote em{color:#f9a8d4;font-style:italic}
   .advocacy .attr{font-size:11px;color:#e9d5ff;letter-spacing:1px;font-weight:700}
-  .quote{background:#1e1b4b;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;margin-top:12px;text-align:center}
-  .quote h2{font-size:26px;line-height:1.2}.quote h2 span{color:#f9a8d4}.quote p{color:#e9d5ff;font-size:13px;margin-top:10px}
+  .motto-card{background:#1e1b4b;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;margin-top:12px;text-align:center}
+  .motto-card span{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#f9a8d4;text-transform:uppercase}
+  .motto-card h2{font-size:30px;line-height:1.2;margin-top:10px}
+  .motto-card h2 em{color:#f9a8d4;font-style:italic}
+  .motto-card p{color:#e9d5ff;font-size:13px;margin-top:10px}
   .next-row{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
   .next-row a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:14px 18px;border-radius:14px;font-size:13px;font-weight:700}
   footer{text-align:center;padding:28px 20px 36px;color:#94a3b8;font-size:11px;border-top:1px solid rgba(255,255,255,.1);margin-top:8px}
   footer a{color:#fff;font-weight:700;margin:0 8px}
-  @media(max-width:820px){.hero{grid-template-columns:1fr;padding:118px 0 28px}.hero h1{font-size:48px}.topbar nav{display:none}.grid{grid-template-columns:1fr}.hero-img{height:380px}.advocacy blockquote{font-size:19px}}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;padding:118px 0 28px}.hero h1{font-size:48px}.topbar nav{display:none}.grid{grid-template-columns:1fr}.hero-img{height:380px}.advocacy blockquote{font-size:19px}.motto-card h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -79,9 +82,17 @@
     <div class="grid">
       <div class="card"><div class="icon" style="background:#ec4899">💃</div><h3>Interests & Hobbies</h3><ul><li>Dancing • Photography</li><li>Leading Orgs • Modeling</li><li>Public Speaking</li><li>Eating • Traveling</li></ul></div>
       <div class="card"><div class="icon" style="background:#7c3aed">✨</div><h3>Skills / Talents</h3><ul><li>Dancing</li><li>Public Speaking</li><li>Fashion Photography</li><li>Leadership & Advocacy</li></ul></div>
-      <div class="card"><div class="icon" style="background:#1e3a8a">🩺</div><h3>Goals / Pangarap</h3><p>To become both a <b style="color:#fff">doctor</b> and a <b style="color:#fff">speech-language pathologist</b> — improving lives through healthcare, communication, and compassionate service.<br><br>To explore modeling, expressing individuality, confidence, and creativity. And to build a life where purpose and passion coexist.</p></div>
+      <!-- BINAGO: Goals / Pangarap → Goals / Dream -->
+      <div class="card"><div class="icon" style="background:#1e3a8a">🩺</div><h3>Goals / Dream</h3><p>To become both a <b style="color:#fff">doctor</b> and a <b style="color:#fff">speech-language pathologist</b> — improving lives through healthcare, communication, and compassionate service.<br><br>To explore modeling, expressing individuality, confidence, and creativity. And to build a life where purpose and passion coexist.</p></div>
     </div>
-    <div class="quote"><h2>“My energy, the aura<br><span>that speaks within the face.”</span></h2><p>— What I want people to remember about me —</p></div>
+
+    <!-- BINAGO: Last card → Motto na ni Dane -->
+    <div class="motto-card">
+      <span>My Motto</span>
+      <h2>“Different by nature,<br><em>powerful by choice.”</em></h2>
+      <p>— Juliekisha Dane R. Reyes • extraorDANEary —</p>
+    </div>
+
     <div class="next-row"><a href="index.html">← Back to Home</a><a href="mil.html">Next: MIL →</a></div>
   </div>
 </div>
