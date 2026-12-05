@@ -1,24 +1,235 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Gallery — extraorDANEary</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — extraorDANEary</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0e1f;color:#fff;overflow-x:hidden;line-height:1.6}a{text-decoration:none;color:inherit}h1,h2{font-family:Georgia,serif;font-weight:400}
-.navy-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 5%, rgba(30,58,138,.35), transparent 45%),radial-gradient(circle at 85% 15%, rgba(76,29,149,.22), transparent 45%),#0a0e1f}
-.topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);padding:10px 10px 10px 18px;border-radius:999px;z-index:50}
-.logo{font-weight:900;font-size:18px}.logo span{color:#f472b6}.logo em{color:#a78bfa;font-style:normal}
-.topbar nav{display:flex;gap:4px}.topbar nav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:9px 13px;border-radius:999px}.topbar nav a.active,.topbar nav a:hover{background:#fff;color:#1e1b4b}
-.top-cta{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px;white-space:nowrap}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.hero{padding:148px 0 28px}.eyebrow{display:inline-block;background:#1e3a8a;border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;color:#bfdbfe;text-transform:uppercase}
-.hero h1{font-size:64px;line-height:.92;letter-spacing:-2px;margin:20px 0 14px}.hero h1 em{color:#f9a8d4;font-style:italic}.hero p{color:#cbd5e1;font-size:15px;max-width:680px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding-bottom:40px}
-.grid img{width:100%;height:300px;object-fit:cover;border-radius:16px;background:#1e3a8a;border:1px solid rgba(255,255,255,.12)}
-footer{text-align:center;padding:28px 20px 36px;color:#94a3b8;font-size:11px;border-top:1px solid rgba(255,255,255,.1)}footer a{color:#fff;font-weight:700;margin:0 8px}
-@media(max-width:820px){.hero{padding:118px 0 28px}.hero h1{font-size:48px}.topbar nav{display:none}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
-</style></head>
-<body><div class="navy-bg"></div>
-<div class="topbar"><div class="logo">extraor<span>DANE</span><em>ary</em></div><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html" class="active">GALLERY</a><a href="community.html">COMMUNITY</a></nav><a class="top-cta" href="contact.html">SAY HI →</a></div>
-<div class="wrap"><div class="hero"><span class="eyebrow">Gallery</span><h1>Moments in<br><em>frames.</em></h1><p>Photos that say more than words.</p></div>
-<div class="grid"><img src="dp.jpg"><img src="dane-mil.jpg"><img src="dane-mil2.jpg"><img src="dane-emtech.jpg"><img src="dp.jpg"><img src="dane-mil.jpg"></div></div>
-<footer>© 2026 Juliekisha Dane R. Reyes • extraorDANEary<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></footer>
-</body></html>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0e1f;color:#fff;overflow-x:hidden;line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+  .navy-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 5%, rgba(30,58,138,.35), transparent 45%),radial-gradient(circle at 85% 15%, rgba(76,29,149,.22), transparent 45%),#0a0e1f}
+  .topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);padding:10px 10px 10px 18px;border-radius:999px;z-index:50}
+  .logo{font-weight:900;font-size:18px}.logo span{color:#f472b6}.logo em{color:#a78bfa;font-style:normal}
+  .topbar nav{display:flex;gap:4px}
+  .topbar nav a{color:#e2e8f0;text-decoration:none;font-size:12px;font-weight:700;padding:9px 13px;border-radius:999px}
+  .topbar nav a.active,.topbar nav a:hover{background:#fff;color:#1e1b4b}
+  .top-cta{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px;white-space:nowrap}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  .hero{padding:148px 0 24px}
+  .eyebrow{display:inline-block;background:#1e3a8a;border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;color:#bfdbfe;text-transform:uppercase}
+  .hero h1{font-size:64px;line-height:.92;letter-spacing:-2px;margin:20px 0 14px}
+  .hero h1 em{color:#f9a8d4;font-style:italic}
+  .hero p{color:#cbd5e1;font-size:15px;max-width:680px}
+  .hero p b{color:#fff}
+
+  /* GALLERY GRID - THUMBNAILS LANG */
+  .hint{font-size:12px;color:#94a3b8;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding-bottom:40px}
+  .thumb{position:relative;cursor:pointer;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#1e3a8a}
+  .thumb img{width:100%;height:300px;object-fit:cover;display:block;transition:.3s}
+  .thumb:hover img{transform:scale(1.04)}
+  .thumb .label{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:28px 14px 12px;
+    background:linear-gradient(to top, rgba(0,0,0,.85), transparent);
+    font-size:12px;font-weight:700;
+  }
+  .thumb .label span{display:block;font-size:10px;letter-spacing:1.5px;color:#f9a8d4;font-weight:800;margin-bottom:2px}
+  .thumb .view{
+    position:absolute;top:12px;right:12px;
+    background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);
+    padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  }
+
+  /* FULL SCREEN VIEWER */
+  .viewer{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(5,6,18,.96);
+    backdrop-filter:blur(10px);
+    display:none;flex-direction:column;
+  }
+  .viewer.open{display:flex}
+  .viewer-top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 20px;
+  }
+  .viewer-top b{font-family:Georgia,serif;font-size:18px}
+  .viewer-top b span{color:#f472b6}
+  .viewer-top b em{color:#a78bfa;font-style:normal}
+  .viewer-close{
+    background:#fff;color:#1e1b4b;border:none;
+    width:40px;height:40px;border-radius:50%;
+    font-size:18px;font-weight:800;cursor:pointer;
+  }
+  .viewer-main{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:16px;
+    padding:0 16px;min-height:0;
+  }
+  .viewer-main img{
+    max-width:100%;max-height:62vh;
+    object-fit:contain;border-radius:16px;
+    background:#1e3a8a;
+  }
+  .nav-btn{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    color:#fff;width:48px;height:48px;border-radius:50%;
+    font-size:20px;cursor:pointer;flex-shrink:0;
+  }
+  .nav-btn:hover{background:#fff;color:#1e1b4b}
+  /* CAPTION SA BABA */
+  .viewer-caption{
+    padding:18px 20px 24px;text-align:center;
+    max-width:720px;margin:0 auto;width:100%;
+  }
+  .viewer-caption .count{font-size:11px;font-weight:800;letter-spacing:2px;color:#f9a8d4}
+  .viewer-caption h3{font-size:26px;margin:8px 0 6px;line-height:1.2}
+  .viewer-caption h3 em{color:#f9a8d4;font-style:italic}
+  .viewer-caption p{color:#cbd5e1;font-size:13px;line-height:1.7}
+  .viewer-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .viewer-dots button{width:22px;height:4px;border-radius:999px;border:none;background:rgba(255,255,255,.2);cursor:pointer;padding:0}
+  .viewer-dots button.active{background:#f472b6}
+  .viewer-hint{font-size:11px;color:#94a3b8;margin-top:10px}
+
+  footer{text-align:center;padding:28px 20px 36px;color:#94a3b8;font-size:11px;border-top:1px solid rgba(255,255,255,.1);margin-top:8px}
+  footer a{color:#fff;font-weight:700;margin:0 8px}
+
+  @media(max-width:820px){
+    .hero{padding:118px 0 24px}.hero h1{font-size:48px}.topbar nav{display:none}
+    .grid{grid-template-columns:1fr 1fr}
+    .thumb img{height:220px}
+    .viewer-main img{max-height:52vh}
+    .nav-btn{width:40px;height:40px;font-size:16px}
+    .viewer-caption h3{font-size:20px}
+  }
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="navy-bg"></div>
+
+<div class="topbar">
+  <div class="logo">extraor<span>DANE</span><em>ary</em></div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="mil.html">MIL</a>
+    <a href="emtech.html">EMTECH</a>
+    <a href="gallery.html" class="active">GALLERY</a>
+    <a href="community.html">COMMUNITY</a>
+  </nav>
+  <a class="top-cta" href="contact.html">SAY HI →</a>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Gallery</span>
+    <h1>Moments in<br><em>frames.</em></h1>
+    <p>Click any photo to view it <b>full screen</b> — with its caption below. Swipe or use ← → to move to the next photo.</p>
+  </div>
+
+  <p class="hint">↗ Click a photo to open full screen viewer</p>
+
+  <div class="grid" id="galleryGrid">
+    <!-- PALITAN MO LANG YUNG src, title, AT caption -->
+    <div class="thumb" onclick="openViewer(0)"><img src="dp.jpg"><span class="view">VIEW ↗</span><div class="label"><span>01 • PORTRAIT</span>Different by nature</div></div>
+    <div class="thumb" onclick="openViewer(1)"><img src="dane-mil.jpg"><span class="view">VIEW ↗</span><div class="label"><span>02 • MIL</span>News Reporting — LNN</div></div>
+    <div class="thumb" onclick="openViewer(2)"><img src="dane-mil2.jpg"><span class="view">VIEW ↗</span><div class="label"><span>03 • MIL</span>Symbolic Codes Photography</div></div>
+    <div class="thumb" onclick="openViewer(3)"><img src="dane-emtech.jpg"><span class="view">VIEW ↗</span><div class="label"><span>04 • EMTECH</span>Internet Threats Role Play</div></div>
+    <div class="thumb" onclick="openViewer(4)"><img src="dp.jpg"><span class="view">VIEW ↗</span><div class="label"><span>05 • PORTRAIT</span>Powerful by choice</div></div>
+    <div class="thumb" onclick="openViewer(5)"><img src="dane-mil.jpg"><span class="view">VIEW ↗</span><div class="label"><span>06 • SCHOOL</span>STEM 12 — J. Limpengco</div></div>
+  </div>
+</div>
+
+<!-- FULL SCREEN VIEWER -->
+<div class="viewer" id="viewer">
+  <div class="viewer-top">
+    <b>extraor<span>DANE</span><em>ary</em></b>
+    <button class="viewer-close" onclick="closeViewer()">✕</button>
+  </div>
+  <div class="viewer-main">
+    <button class="nav-btn" onclick="prevPhoto()">‹</button>
+    <img id="viewerImg" src="" alt="Dane gallery photo">
+    <button class="nav-btn" onclick="nextPhoto()">›</button>
+  </div>
+  <div class="viewer-caption">
+    <div class="count" id="viewerCount">01 / 06</div>
+    <h3 id="viewerTitle">Different by nature</h3>
+    <p id="viewerCaption">Caption dito — palitan mo ng kwento ng pic na to.</p>
+    <div class="viewer-dots" id="viewerDots"></div>
+    <div class="viewer-hint">← → to navigate • ESC to close • Click outside to close</div>
+  </div>
+</div>
+
+<footer>© 2026 Juliekisha Dane R. Reyes • extraorDANEary • All Rights Reserved<br><br><a href="about.html">About</a><a href="mil.html">MIL</a><a href="emtech.html">EmTech</a><a href="gallery.html">Gallery</a><a href="community.html">Community</a><a href="contact.html">Contact</a></footer>
+
+<script>
+  // GALLERY DATA - PALITAN MO LANG DITO YUNG TITLE AT CAPTION
+  var photos = [
+    { src:"dp.jpg", title:"Different by nature", caption:"My portrait — the face I want people to remember. Quiet confidence, thoughtful elegance, and a deep sense of purpose." },
+    { src:"dane-mil.jpg", title:"News Reporting — LNN", caption:"MIL Activity — Learning how to gather, organize, and deliver information accurately and objectively." },
+    { src:"dane-mil2.jpg", title:"Symbolic Codes Photography", caption:"MIL Activity — How symbols, colors, and framing can shape how people understand mental health and emotions." },
+    { src:"dane-emtech.jpg", title:"Internet Threats Role Play", caption:"EmTech Activity — Learning about phishing, identity theft, cyberbullying, and the importance of digital safety." },
+    { src:"dp.jpg", title:"Powerful by choice", caption:"My motto in one frame — different by nature, powerful by choice." },
+    { src:"dane-mil.jpg", title:"STEM 12 — J. Limpengco", caption:"My class, my community — Laguna Senior High School, STEM 12." }
+  ];
+
+  var current = 0;
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewerImg');
+  var viewerTitle = document.getElementById('viewerTitle');
+  var viewerCaption = document.getElementById('viewerCaption');
+  var viewerCount = document.getElementById('viewerCount');
+  var viewerDots = document.getElementById('viewerDots');
+
+  // Build dots
+  photos.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.onclick = function(){ showPhoto(i); };
+    viewerDots.appendChild(b);
+  });
+
+  function showPhoto(i){
+    current = (i + photos.length) % photos.length;
+    viewerImg.src = photos[current].src;
+    viewerTitle.textContent = photos[current].title;
+    viewerCaption.textContent = photos[current].caption;
+    viewerCount.textContent = String(current+1).padStart(2,'0') + ' / ' + String(photos.length).padStart(2,'0');
+    var dots = viewerDots.querySelectorAll('button');
+    dots.forEach(function(d, idx){ d.className = idx===current ? 'active' : ''; });
+  }
+  function openViewer(i){
+    showPhoto(i);
+    viewer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeViewer(){
+    viewer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function nextPhoto(){ showPhoto(current+1); }
+  function prevPhoto(){ showPhoto(current-1); }
+
+  // Keyboard + click outside + swipe
+  document.addEventListener('keydown', function(e){
+    if(!viewer.classList.contains('open')) return;
+    if(e.key==='Escape') closeViewer();
+    if(e.key==='ArrowRight') nextPhoto();
+    if(e.key==='ArrowLeft') prevPhoto();
+  });
+  viewer.addEventListener('click', function(e){
+    if(e.target===viewer) closeViewer();
+  });
+
+  var startX = 0;
+  viewer.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; });
+  viewer.addEventListener('touchend', function(e){
+    var endX = e.changedTouches[0].clientX;
+    if(startX - endX > 50) nextPhoto();
+    if(endX - startX > 50) prevPhoto();
+  });
+</script>
+</body>
+</html>
